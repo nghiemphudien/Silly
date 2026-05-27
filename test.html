@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="vi">
+    
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date With Me</title>
+
+<style>
+
+
+#typingText::after{
+    content:'|';
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+/* DÁN Ở ĐÂY */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:38px;
+    }
+
+    p{
+        font-size:18px;
+    }
+
+    .card{
+
+        width:90%;
+
+        min-height:120px;
+
+        padding:18px;
+    }
+
+    .cardTitle{
+        font-size:28px;
+    }
+
+    .cardSub{
+        font-size:15px;
+    }
+
+    .card img{
+
+        width:95px;
+        height:95px;
+
+        object-fit:cover;
+
+        object-position:center;
+
+        border-radius:50%;
+
+        background:none;
+        
+        padding:0;
+
+        flex-shrink:0;
+    }
+}
+ 
+#screen1 h1{
+    width:700px;
+    max-width:90%;
+    text-align:center;
+    margin:0 auto 20px auto;
+}
+
+#screen1 p{
+    width:700px;
+    max-width:90%;
+    margin:0 auto;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+
+    background:
+    linear-gradient(
+    135deg,
+    #f8d7da,
+    #f3c6cf,
+    #eebbc3);
+
+    overflow:hidden;
+    height:100vh;
+    color:white;
+}
+
+.screen{
+    width:100%;
+    height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+}
+
+.active{
+    display:flex;
+}
+
+h1{
+    font-size:60px;
+    margin-bottom:20px;
+    animation: fadeIn 1s ease;
+}
+
+p{
+    max-width:700px;
+    font-size:22px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:999px;
+    background:white;
+    color:#ff4f81;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.options{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+.options{
+
+    display:flex;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    margin-top:40px;
+}
+
+.card{
+
+    width:340px;
+
+    min-height:150px;
+
+    background:
+    rgba(255,255,255,0.16);
+
+    border-radius:32px;
+
+    backdrop-filter: blur(18px);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+
+    padding:22px;
+
+    cursor:pointer;
+
+    transition:0.35s ease;
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+.card:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.02);
+
+    background:
+    rgba(255,255,255,0.22);
+}
+
+.card img{
+
+    width:95px;
+    height:95px;
+
+    object-fit:contain;
+
+    object-position:center;
+
+    border-radius:50%;
+
+    background:white;
+
+    padding:10px;
+
+    flex-shrink:0;
+
+    box-shadow:
+    0 5px 18px rgba(0,0,0,.12);
+}
+
+.cardContent{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    justify-content:center;
+}
+
+.cardTitle{
+
+    font-size:42px;
+
+    color:white;
+
+    line-height:1.1;
+}
+
+.cardSub{
+
+    margin-top:8px;
+
+    font-size:18px;
+
+    opacity:.75;
+
+    color:white;
+}
+
+#runaway{
+    position:absolute;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.emoji{
+    display:inline-block;
+    transform-origin:center;
+}
+
+.shakeEmoji{
+    animation: shakeHead 0.5s ease-in-out infinite;
+}
+
+@keyframes shakeHead{
+
+    0%{
+        transform: rotate(0deg);
+    }
+
+    25%{
+        transform: rotate(-18deg);
+    }
+
+    50%{
+        transform: rotate(18deg);
+    }
+
+    75%{
+        transform: rotate(-14deg);
+    }
+
+    100%{
+        transform: rotate(0deg);
+    }
+}
+#successPopup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+.popupBox{
+    background:white;
+    color:#ff4f81;
+
+    padding:40px;
+    border-radius:30px;
+
+    text-align:center;
+
+    animation: popupShow 0.5s ease;
+}
+
+.popupBox h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.popupBox p{
+    color:#444;
+    font-size:20px;
+}
+
+@keyframes popupShow{
+
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+button{
+    transition: 0.3s;
+}
+#typingText::after{
+    content:'|';
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+.mainPhoto{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    box-shadow:0 0 25px rgba(255,255,255,.7);
+    margin-bottom:25px;
+
+    animation: floatPhoto 3s ease-in-out infinite;
+}
+
+@keyframes floatPhoto{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+}
+.petal{
+    position:fixed;
+    top:-50px;
+    z-index:9999;
+    pointer-events:none;
+
+    animation-name:fall;
+    animation-timing-function:linear;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-50px) rotate(0deg);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+.memoryPhoto{
+
+    width:250px;
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2);
+}
+.letterBox{
+
+    position:relative;
+
+    width:320px;
+    height:320px;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:40px;
+}
+
+/* ẢNH */
+
+.letterPhoto{
+
+    position:absolute;
+
+    width:170px;
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2);
+
+    z-index:1;
+
+    opacity:0;
+
+    transform:
+    translateY(40px)
+    scale(0.2);
+
+    animation:
+    photoOut 2s ease forwards;
+
+    animation-delay:.8s;
+}
+
+/* PHONG THƯ */
+
+.letter{
+
+    position:absolute;
+
+    bottom:40px;
+
+    font-size:120px;
+
+    z-index:2;
+
+    animation:
+    floatLetter 2.5s ease-in-out infinite;
+}
+
+/* thư bay nhẹ */
+
+@keyframes floatLetter{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+/* ảnh chui từ thư ra */
+
+@keyframes photoOut{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        translateY(60px)
+        scale(0.2);
+    }
+
+    40%{
+
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+        translateY(-95px)
+        scale(1);
+    }
+}
+</style>
+</head>
+<div id="successPopup">
+
+    <div class="popupBox">
+        <h1>🎉 Chúc mừng 🎉</h1>
+
+        <p>
+            Em đã chọn đúng 😌<br><br>
+            Công chúa thì phải để anh đón chứ ✨
+        </p>
+
+        <button onclick="closePopup()">
+            Tiếp tục 💖
+        </button>
+    </div>
+
+</div>
+<body>
+
+<div id="petalContainer"></div>
+<audio id="bgMusic" loop>
+    <source src="Yeu-Em-Rat-Nhieu-Hoang-Ton.mp3" type="audio/mpeg">
+</audio>
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+
+    <img src="intro.jpg"
+         class="mainPhoto">
+
+    <div class="intro-box">
+        <h1>Dear Vân Anh Bùi, 🌸</h1>
+        <p>Anh có thứ này muốn cho em xem...</p>
+    </div>
+
+    <button onclick="startLetter()">Tiếp tục</button>
+
+</div>
+
+<!-- SCREEN 2.5 -->
+<div class="screen" id="screen25" onclick="handleScreenClick()">
+
+    <div class="letterBox">
+
+    <div class="letter">
+        💌
+    </div>
+
+    <img src="popup.jpg"
+         class="letterPhoto">
+
+</div>
+
+<p id="typingText"
+   style="
+   min-height:120px;
+   font-size:28px;
+   max-width:700px;
+   animation:fadeIn .5s;
+   ">
+</p>
+
+<p id="hint"
+   style="
+   margin-top:40px;
+   font-size:16px;
+   opacity:.7;">
+
+    </p>
+
+</div>
+<!-- SCREEN READY -->
+<div class="screen" id="screenReady">
+
+    <h1>🌷</h1>
+
+    <p>
+        Em đã sẵn sàng cho buổi gặp mặt đầu tiên của chúng ta chưa?
+    </p>
+
+    <div class="options">
+
+        <div class="card" onclick="readyYes()">
+
+            <img src="yes.png">
+
+            <div class="cardContent">
+
+                <div class="cardTitle">
+                    Dạ rồi 💖
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card" onclick="readyNo()">
+
+            <img src="no.png">
+
+            <div class="cardContent">
+
+                <div class="cardTitle">
+                    Chưa đâu 🥺
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- SCREEN CONFIRM -->
+<div class="screen" id="screenConfirm">
+
+    <h1>😳</h1>
+
+    <p>
+        Em có chắc chắn với lựa chọn này không?
+    </p>
+
+    <div class="options">
+
+    <div class="card" onclick="reallyNo()">
+
+        <img src="khocnhe.png">
+
+        <div class="cardContent">
+
+            <div class="cardTitle">
+                Em chắc chắn 😌
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card" onclick="secondChance()">
+
+        <img src="suynghilai.png">
+
+        <div class="cardContent">
+
+            <div class="cardTitle">
+                Hình như không 🤭
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- SCREEN 7 -->
+<div class="screen" id="screen7">
+
+    <h1>🎁</h1>
+
+    <p id="bonusText">
+    </p>
+
+    <button onclick="nextScreen('Ready')">
+        Thử lại nè 💕
+    </button>
+
+</div>
+<div class="screen" id="screenThanks">
+
+    <h1>🌷</h1>
+
+    <p>
+    Cảm ơn em vì đã đọc đến tận đây 🌷<br><br>
+
+    Có thể hôm nay chưa phải là thời điểm phù hợp,
+    và điều đó hoàn toàn không sao cả.<br><br>
+
+    Anh không mong em phải đưa ra bất kỳ quyết định nào chỉ vì những gì anh viết ở đây.<br><br>
+
+    Anh chỉ muốn em biết rằng,
+    anh thật sự trân trọng những cuộc trò chuyện của chúng ta
+    và rất vui vì đã được gặp em. ✨<br><br>
+
+    Chúc em luôn vui vẻ và có thật nhiều điều dễ thương trong những ngày sắp tới 💖
+    </p>
+    <button onclick="location.reload()">
+        Kết thúc 💖
+    </button>
+
+</div>
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+    <h1>First Date?</h1>
+    <p>Em muốn date kiểu nào nè?</p>
+
+    <div class="options">
+        <div class="card" onclick="chooseConcept('Cafe chill ☕')">
+            Cafe chill ☕
+        </div>
+
+        <div class="card" onclick="chooseConcept('Đi ăn tối 🍽️')">
+            Đi ăn tối 🍽️
+        </div>
+
+        <div class="card" onclick="chooseConcept('City drive 🌃')">
+            City drive 🌃
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+    <h1 id="conceptText"></h1>
+
+    <p>Vậy thì...</p>
+
+    <h2 style="margin-top:20px">Em muốn tự đi hay anh đón? 😏</h2>
+
+    <button id="runaway">
+    Tự đi <span class="emoji">🙂‍↔️</span>
+    </button>
+
+    <button id="pickupBtn" onclick="showSuccess()">
+    Anh đón em 🖤
+    </button>
+</div>
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+    
+    <h1>Yayyyy 🎉</h1>
+
+    <p>
+        Vậy chốt nhé 😌<br><br>
+        Anh sẽ lên lịch một buổi date thật xịn cho em.
+    </p>
+
+    <button onclick="location.reload()">
+        Xem lại từ đầu
+    </button>
+</div>
+
+<script>
+
+function nextScreen(number){
+    document.querySelectorAll('.screen')
+        .forEach(s => s.classList.remove('active'));
+
+    document.getElementById('screen'+number)
+        .classList.add('active');
+}
+
+function chooseConcept(text){
+    document.getElementById('conceptText').innerText =
+        'Đã chọn: ' + text;
+
+    nextScreen(4);
+}
+
+function acceptDate(){
+    nextScreen(5);
+}
+
+const runaway = document.getElementById('runaway');
+const pickupBtn = document.getElementById('pickupBtn');
+const emoji = document.querySelector('.emoji');
+
+function moveButton() {
+
+    // reset animation cũ
+    emoji.classList.remove('shakeEmoji');
+
+    // force re-render để animation restart
+    void emoji.offsetWidth;
+
+    // chạy animation mới
+    emoji.classList.add('shakeEmoji');
+
+    // dừng sau 2.5s
+    clearTimeout(emoji.timer);
+
+    emoji.timer = setTimeout(() => {
+        emoji.classList.remove('shakeEmoji');
+    }, 1500);
+
+    // nút chạy chỗ khác
+    const maxX = window.innerWidth - 200;
+    const maxY = window.innerHeight - 100;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    runaway.style.left = randomX + 'px';
+    runaway.style.top = randomY + 'px';
+    // nút tự đi nhỏ dần
+let currentScale =
+    parseFloat(runaway.dataset.scale || 1);
+
+currentScale -= 0.08;
+
+if(currentScale < 0.55){
+    currentScale = 0.55;
+}
+
+runaway.dataset.scale = currentScale;
+
+runaway.style.transform =
+    `scale(${currentScale})`;
+
+// nút anh đón em to dần
+let pickupScale =
+    parseFloat(pickupBtn.dataset.scale || 1);
+
+pickupScale += 0.05;
+
+if(pickupScale > 1.5){
+    pickupScale = 1.5;
+}
+
+pickupBtn.dataset.scale = pickupScale;
+
+pickupBtn.style.transform =
+    `scale(${pickupScale})`;
+}
+
+// PC
+runaway.addEventListener('mouseover', moveButton);
+
+// iPhone / Android
+runaway.addEventListener('touchstart', moveButton);
+function showSuccess(){
+
+    document.getElementById('successPopup')
+        .style.display = 'flex';
+        startHeartRain();
+}
+function closePopup(){
+
+    document.getElementById('successPopup')
+        .style.display = 'none';
+
+    document.getElementById('bgMusic')
+        .pause();
+
+    nextScreen(5);
+}
+
+const messages = [
+
+"Anh có một vài điều muốn nói với em, nhưng anh không biết bắt đầu từ đâu...",
+
+];
+
+let currentMessage = 0;
+let isTyping = false;
+
+function startLetter(){
+
+    const music =
+        document.getElementById("bgMusic");
+
+    fadeInMusic();
+
+    nextScreen(25);
+
+    currentMessage = 0;
+
+    document.getElementById("typingText").innerHTML = "";
+
+    document.getElementById("hint").innerHTML =
+        "✨ Chạm bất kỳ đâu để tiếp tục";
+
+    typeMessage();
+}
+
+function handleScreenClick(){
+
+    if(isTyping) return;
+
+    if(currentMessage >= messages.length){
+
+    nextScreen('Ready');
+    return;
+    }
+
+    typeMessage();
+}
+
+function typeMessage(){
+
+    isTyping = true;
+
+    const target =
+        document.getElementById("typingText");
+
+    target.innerHTML = "";
+
+    const text =
+        messages[currentMessage];
+
+    let i = 0;
+
+    const timer = setInterval(() => {
+
+        target.innerHTML =
+            text.substring(0, i + 1);
+
+        i++;
+
+        if(i > text.length){
+
+            clearInterval(timer);
+
+            isTyping = false;
+
+            currentMessage++;
+
+            if(currentMessage >= messages.length){
+
+                document.getElementById("hint").innerHTML =
+                    "💖 Chạm lần nữa để trả lời anh";
+            }
+        }
+
+    }, 45);
+}
+function fadeInMusic(){
+
+    const music =
+        document.getElementById("bgMusic");
+
+    music.volume = 0;
+    music.play();
+
+    let vol = 0;
+
+    const timer = setInterval(()=>{
+
+        vol += 0.02;
+
+        if(vol >= 0.4){
+
+            vol = 0.4;
+            clearInterval(timer);
+        }
+
+        music.volume = vol;
+
+    },200);
+}
+function readyYes(){
+
+    nextScreen(3);
+}
+
+function reallyNo(){
+
+    nextScreen('Thanks');
+}
+function readyNo(){
+
+    nextScreen('Confirm');
+}
+function secondChance(){
+
+    nextScreen(7);
+
+    document.getElementById("bonusText")
+        .innerHTML =
+        "Vậy được rồi 😌<br><br>Vì em dễ thương nên sẽ được tặng thêm 1 lượt nữa 💖";
+}
+setInterval(()=>{
+
+    const petal =
+        document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = "🌸";
+
+    petal.style.left =
+        Math.random()*window.innerWidth + "px";
+
+    petal.style.fontSize =
+        (20 + Math.random()*20) + "px";
+
+    petal.style.animationDuration =
+        (6 + Math.random()*4) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+        petal.remove();
+    },10000);
+
+},400);
+function startHeartRain(){
+
+    const timer = setInterval(()=>{
+
+        const heart =
+            document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position="fixed";
+        heart.style.left=
+            Math.random()*window.innerWidth+"px";
+
+        heart.style.bottom="-20px";
+
+        heart.style.fontSize="30px";
+
+        heart.style.zIndex="9999";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+
+            heart.style.transition="4s";
+
+            heart.style.transform=
+                "translateY(-110vh)";
+
+            heart.style.opacity="0";
+
+        },50);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+
+    },300);
+
+    setTimeout(()=>{
+        clearInterval(timer);
+    },5000);
+}
+</script>
+
+</body>
+</html>
